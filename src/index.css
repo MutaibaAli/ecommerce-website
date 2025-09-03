@@ -1,0 +1,638 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Nav Links */
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.nav-links a:hover {
+  background: #555;
+  color: #ffd700; /* Gold accent on hover */
+}
+
+/* Active Link (current page) */
+.nav-links a.active {
+  background: #ffd700;
+  color: #333;
+  font-weight: bold;
+}
+
+  
+  /* Hide Nav Links on Mobile */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: #333;
+      width: 200px;
+      padding: 10px;
+    }
+  
+    .nav-links.open {
+      display: flex;
+    }
+  }
+  
+  /* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 10; /* Ensure it's above other elements */
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 4px 0;
+}
+
+/* Show Hamburger on Mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+        position: absolute; /* Position it on top of the navbar */
+        top: 20px;
+        right: 20px;
+    }
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* Hide Nav Links on Mobile */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #333;
+        width: 200px;
+        padding: 10px;
+        z-index: 5; /* Ensure it's below the hamburger button */
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+}
+
+  
+/* Home Page Styles */
+.home-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    color: white;
+}
+
+/* Dark Overlay for Better Readability */
+.overlay {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 50px;
+    border-radius: 10px;
+}
+
+/* Shop Now Button */
+.shop-btn {
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.shop-btn:hover {
+    background: #e68900;
+}
+
+/* Product Page Styles */
+/* Product Page Styles */
+.product-container {
+    text-align: center;
+    padding: 40px;
+    background: #f9f9f9;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+/* Product Card Buttons */
+.product-card button {
+  background: linear-gradient(135deg, #6a11cb, #2575fc); /* gradient button */
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 10px;
+}
+
+/* Hover effect */
+.product-card button:hover {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* ✅ Always 3 cards per row */
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Product Card */
+.product-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+
+
+/* ✅ Product Image - Same size for all cards */
+.product-image {
+    width: 100%;
+    height: 250px; /* Fixed height for uniformity */
+    object-fit: cover; /* Crop while maintaining aspect ratio */
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+
+/* Responsive Layout */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 per row on mobile */
+    }
+}
+
+/* Product Name */
+.product-card h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: 15px;
+}
+
+/* Product Price */
+.product-card p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+/* Description */
+.product-description {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Add to Cart Button */
+.add-to-cart {
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.add-to-cart:hover {
+    background: linear-gradient(135deg, #feb47b, #ff7e5f);
+    transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+
+/* Ensure footer stays at the bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#root {
+    flex: 1;
+}
+
+/* Footer Styling */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+}
+
+/* Product Detail Page */
+.product-detail {
+    padding: 30px;
+    text-align: center;
+}
+
+.product-detail img {
+    max-width: 400px;
+    border-radius: 8px;
+}
+
+.product-detail h2 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.product-detail p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.product-detail button {
+    background-color: #ff9900;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.product-detail button:hover {
+    background-color: #cc7a00;
+}
+
+/* Shopping Cart Page */
+.cart-container {
+    padding: 30px;
+    text-align: center;
+    background: #f8f9fa; /* Light gray background */
+    min-height: 100vh;
+}
+
+/* Cart Items Wrapper */
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Individual Cart Item */
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 550px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Add Hover Effect */
+.cart-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Shopping Cart Image */
+.cart-image {
+    width: 90px;  /* Slightly larger for better visibility */
+    height: 90px;
+    object-fit: contain; /* Ensure full image is visible */
+    border-radius: 10px;
+    background: #f5f5f5; /* Light gray background */
+    padding: 5px; /* Adds spacing inside */
+    border: 1px solid #ddd;
+}
+
+/* Cart Details */
+.cart-details {
+    text-align: left;
+    flex-grow: 1;
+    padding-left: 15px;
+}
+
+.cart-details h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.cart-details p {
+    font-size: 16px;
+    margin: 5px 0;
+    color: #666;
+}
+
+/* Remove Button */
+.cart-details button {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.cart-details button:hover {
+    background: #e60000;
+}
+
+/* Checkout Button */
+.checkout-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+    margin-top: 20px;
+}
+
+.checkout-btn:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .cart-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .cart-image {
+        margin-bottom: 10px;
+    }
+
+    .cart-details {
+        padding-left: 0;
+    }
+
+    .checkout-btn {
+        width: 100%;
+    }
+}
+
+/* Checkout Page */
+.checkout-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Checkout Card */
+.checkout-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    color: #333;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.checkout-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Checkout Heading */
+.checkout-card h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+    color: #007bff;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Order Summary */
+.order-summary {
+    text-align: left;
+    margin-top: 20px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.order-summary:hover {
+    background: rgba(0, 123, 255, 0.08);
+}
+
+.order-summary h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+    color: #28a745;
+}
+
+/* Order List */
+.order-summary ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-summary li {
+    font-size: 14px;
+    margin-bottom: 10px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.order-summary li:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: translateX(4px);
+}
+
+/* Product Image in Checkout */
+.checkout-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    margin-right: 10px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+/* Total Price */
+.order-summary strong {
+    color: #e63946;
+    font-size: 18px;
+}
+
+/* Checkout Form */
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 18px;
+    gap: 12px;
+}
+
+.checkout-form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    background: #fff;
+    color: #333;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.checkout-form input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+    transform: scale(1.02);
+}
+
+.checkout-form input::placeholder {
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.checkout-form input:focus::placeholder {
+    color: #aaa;
+}
+
+/* Submit Button */
+.checkout-form button {
+    background: linear-gradient(to right, #007bff, #00c6ff);
+    color: #fff;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.checkout-form button:hover {
+    background: linear-gradient(to right, #0056b3, #0099cc);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 123, 255, 0.4);
+}
+
+.checkout-form button:active {
+    transform: scale(0.97);
+}
+
+/* Ensure the footer stays at the bottom */
+/* Ensure the footer stays at the bottom */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#root {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Content Wrapper */
+.main-content {
+    flex: 1;
+}
+
+/* Footer Styling */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+    width: 100%;
+}
